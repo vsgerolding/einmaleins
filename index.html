@@ -1362,169 +1362,6 @@
       gap: 10px;
     }
 
-    /* Bestenliste (Top 5) im Wettbewerb */
-    .compete-result-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    @media (min-width: 720px) {
-      .compete-result-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 12px;
-        align-items: start;
-      }
-
-      .compete-left-col .review-box {
-        margin-bottom: 0;
-      }
-    }
-
-    .leaderboard-card {
-      background: #fffaf3;
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .leaderboard-card h3 {
-      margin: 0 0 8px;
-      font-size: 0.98rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text);
-    }
-
-    .lb-category-label {
-      display: inline-block;
-      margin: -2px 0 8px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-
-    .lb-status-banner {
-      background: #fef9c3;
-      border: 1.5px solid #fde047;
-      color: #854d0e;
-      border-radius: 10px;
-      padding: 6px 10px;
-      margin-bottom: 8px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .lb-entry-form {
-      background: #dcfce7;
-      border: 1.5px solid var(--success-border);
-      border-radius: 11px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-    }
-
-    .lb-entry-title {
-      margin: 0 0 6px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--success);
-    }
-
-    .lb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .lb-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      padding: 7px 10px;
-    }
-
-    .lb-row.is-me {
-      background: #fefce8;
-      border-color: #facc15;
-      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.22);
-    }
-
-    .lb-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .lb-rank {
-      min-width: 24px;
-      font-size: 0.96rem;
-      font-weight: 900;
-      text-align: center;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .lb-name-wrap {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .lb-name {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lb-meta {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .lb-right {
-      text-align: right;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .lb-score {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--primary);
-      line-height: 1.1;
-    }
-
-    .lb-acc {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .lb-empty {
-      margin: 4px 0;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 12px 6px;
-    }
-
     .btn-finish {
       border-color: var(--primary);
       color: var(--primary);
@@ -2672,62 +2509,44 @@
 
       <!-- ==================== ERGEBNISANSICHT (WETTBEWERB) ==================== -->
       <section id="view-result" class="hidden" aria-label="Wettbewerb-Auswertung">
-        <div class="compete-result-grid">
-          <div class="compete-left-col">
-            <div class="result-hero">
-              <div id="result-emoji" class="result-emoji" aria-hidden="true">🎉</div>
-              <h2 class="result-title">Zeit abgelaufen!</h2>
-              <p id="result-main" class="result-main">Du hast 0 Rechnungen in 3 Minuten geschafft!</p>
-              <div id="result-level-pill" class="level-pill level-start"></div>
-              <p id="result-badge-text" class="result-badge-text"></p>
-              <p id="result-next-goal" class="result-next-goal hidden"></p>
-              <div id="record-pill" class="record-pill hidden">Neue Bestleistung auf diesem Gerät!</div>
-            </div>
+        <div class="result-hero">
+          <div id="result-emoji" class="result-emoji" aria-hidden="true">🎉</div>
+          <h2 class="result-title">Zeit abgelaufen!</h2>
+          <p id="result-main" class="result-main">Du hast 0 Rechnungen in 3 Minuten geschafft!</p>
+          <div id="result-level-pill" class="level-pill level-start"></div>
+          <p id="result-badge-text" class="result-badge-text"></p>
+          <p id="result-next-goal" class="result-next-goal hidden"></p>
+          <div id="record-pill" class="record-pill hidden">Neue Bestleistung auf diesem Gerät!</div>
+        </div>
 
-            <div id="result-levels-strip" class="levels-strip" aria-label="Zielstufen">
-              <span id="step-bronze" class="level-step">🥉 Bronze: 30+ (≥85 %)</span>
-              <span id="step-silver" class="level-step">🥈 Silber: 54+ (≥90 %)</span>
-              <span id="step-gold" class="level-step">🥇 Gold: 75+ (≥90 %)</span>
-            </div>
+        <div id="result-levels-strip" class="levels-strip" aria-label="Zielstufen">
+          <span id="step-bronze" class="level-step">🥉 Bronze: 30+ (≥85 %)</span>
+          <span id="step-silver" class="level-step">🥈 Silber: 54+ (≥90 %)</span>
+          <span id="step-gold" class="level-step">🥇 Gold: 75+ (≥90 %)</span>
+        </div>
 
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div id="stat-correct" class="stat-value">0</div>
-                <div class="stat-label">Richtige Rechnungen</div>
-              </div>
-              <div class="stat-card">
-                <div id="stat-wrong" class="stat-value">0</div>
-                <div class="stat-label">Fehler</div>
-              </div>
-              <div class="stat-card">
-                <div id="stat-accuracy" class="stat-value">–</div>
-                <div class="stat-label">Genauigkeit</div>
-              </div>
-              <div class="stat-card">
-                <div id="stat-best" class="stat-value">0</div>
-                <div class="stat-label">Bestleistung</div>
-              </div>
-            </div>
-
-            <div id="review-box" class="review-box hidden">
-              <h3>Zum Nachüben:</h3>
-              <div id="review-list" class="review-list"></div>
-            </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="stat-correct" class="stat-value">0</div>
+            <div class="stat-label">Richtige Rechnungen</div>
           </div>
-
-          <div class="leaderboard-card">
-            <h3><span aria-hidden="true">🏆</span> Bestenliste (Top 5)</h3>
-            <div id="lb-category-label" class="lb-category-label"></div>
-            <div id="lb-status-banner" class="lb-status-banner hidden" role="status"></div>
-            <div id="lb-entry-form" class="lb-entry-form hidden">
-              <p class="lb-entry-title">🎉 Du bist unter den besten 5! Trag deinen Namen ein:</p>
-              <div class="code-input-row">
-                <input type="text" id="input-lb-name" class="code-input" placeholder="Dein Vorname" autocomplete="off" maxlength="20">
-                <button type="button" id="btn-lb-save" class="btn-secondary">Eintragen</button>
-              </div>
-            </div>
-            <div id="leaderboard-list" class="lb-list" aria-label="Die 5 besten Teilnehmer"></div>
+          <div class="stat-card">
+            <div id="stat-wrong" class="stat-value">0</div>
+            <div class="stat-label">Fehler</div>
           </div>
+          <div class="stat-card">
+            <div id="stat-accuracy" class="stat-value">–</div>
+            <div class="stat-label">Genauigkeit</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-best" class="stat-value">0</div>
+            <div class="stat-label">Bestleistung</div>
+          </div>
+        </div>
+
+        <div id="review-box" class="review-box hidden">
+          <h3>Zum Nachüben:</h3>
+          <div id="review-list" class="review-list"></div>
         </div>
 
         <div class="save-strip" id="compete-save-strip">
@@ -2839,7 +2658,6 @@
       const STORAGE_KEY_VISUAL = "einmaleins_trainer_visual_v1";
       const STORAGE_KEY_PROFILES = "einmaleins_trainer_profiles_v2";
       const STORAGE_KEY_ACTIVE_CODE = "einmaleins_trainer_active_code_v2";
-      const STORAGE_KEY_LEADERBOARD = "einmaleins_trainer_leaderboard_v2";
 
       /* 12 leicht merkbare Tiere für die kinderleichte 4-Tier-Anmeldung */
       const LOGIN_ANIMALS = [
@@ -2922,10 +2740,7 @@
         wixRequestSeq: 0,
         wixPending: new Map(),
         resetConfirmPending: false,
-        resetConfirmTimer: null,
-        memoryLeaderboards: {},
-        pendingLeaderboardRun: null,
-        highlightedLeaderboardId: ""
+        resetConfirmTimer: null
       };
 
       /* ========== Sichere Speicher-Helfer (Wix-Sandbox-tauglich) ========== */
@@ -2971,9 +2786,7 @@
 
           if (
             (msg.type === "einmaleins:loadResult" ||
-              msg.type === "einmaleins:saveResult" ||
-              msg.type === "einmaleins:leaderboardResult" ||
-              msg.type === "einmaleins:saveLeaderboardResult") &&
+              msg.type === "einmaleins:saveResult") &&
             msg.requestId &&
             state.wixPending.has(msg.requestId)
           ) {
@@ -3624,12 +3437,6 @@
         statBest: document.getElementById("stat-best"),
         reviewBox: document.getElementById("review-box"),
         reviewList: document.getElementById("review-list"),
-        lbCategoryLabel: document.getElementById("lb-category-label"),
-        lbStatusBanner: document.getElementById("lb-status-banner"),
-        lbEntryForm: document.getElementById("lb-entry-form"),
-        inputLbName: document.getElementById("input-lb-name"),
-        btnLbSave: document.getElementById("btn-lb-save"),
-        leaderboardList: document.getElementById("leaderboard-list"),
         btnReplay: document.getElementById("btn-replay"),
         btnToMenu: document.getElementById("btn-to-menu"),
 
@@ -4965,212 +4772,6 @@
         showNextTask();
       }
 
-      /* ========== Bestenliste (Top 5) ========== */
-      function sortAndTrimLeaderboard(entries) {
-        if (!Array.isArray(entries)) return [];
-        return entries
-          .filter(function (e) { return e && typeof e.score === "number" && e.score > 0; })
-          .slice()
-          .sort(function (a, b) {
-            if (b.score !== a.score) return b.score - a.score;
-            const accA = typeof a.accuracy === "number" ? a.accuracy : 0;
-            const accB = typeof b.accuracy === "number" ? b.accuracy : 0;
-            if (accB !== accA) return accB - accA;
-            return (a.updatedAt || 0) - (b.updatedAt || 0);
-          })
-          .slice(0, 5);
-      }
-
-      function getLeaderboardBucket() {
-        if (state.squaresOnly) {
-          return { key: "squares", label: "Quadratzahlen (1·1–10·10)" };
-        }
-        const sorted = Array.from(state.selectedTables).sort(function (x, y) { return x - y; });
-        const csv = sorted.join(",");
-        let label = "Reihen: " + sorted.join(", ");
-        if (csv === "1,2,3,4,5,6,7,8,9,10") {
-          label = "Alle Reihen (1–10)";
-        } else if (csv === "1,2,5,10") {
-          label = "Kernaufgaben (1, 2, 5, 10)";
-        } else if (csv === "3,4,6,7,8,9") {
-          label = "Knifflige (3, 4, 6, 7, 8, 9)";
-        } else if (sorted.length === 1) {
-          label = sorted[0] + "er-Reihe";
-        }
-        return { key: "tables:" + csv, label: label };
-      }
-
-      function formatPerMin(score) {
-        const pm = score / 3;
-        return Number.isInteger(pm) ? String(pm) : pm.toFixed(1).replace(".", ",");
-      }
-
-      function loadAllLeaderboards() {
-        const raw = storageGet(STORAGE_KEY_LEADERBOARD);
-        if (raw) {
-          try {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-              state.memoryLeaderboards = parsed;
-              return parsed;
-            }
-          } catch (e) {
-            /* Defekte Daten ignorieren */
-          }
-        }
-        return state.memoryLeaderboards;
-      }
-
-      function saveAllLeaderboards(mapObj) {
-        state.memoryLeaderboards = mapObj;
-        try {
-          storageSet(STORAGE_KEY_LEADERBOARD, JSON.stringify(mapObj));
-        } catch (e) {
-          /* In-Memory-Fallback genügt */
-        }
-      }
-
-      function loadLocalLeaderboard(bucketKey) {
-        const map = loadAllLeaderboards();
-        return sortAndTrimLeaderboard(map[bucketKey] || []);
-      }
-
-      function saveLocalLeaderboard(bucketKey, entries) {
-        const trimmed = sortAndTrimLeaderboard(entries);
-        const map = loadAllLeaderboards();
-        map[bucketKey] = trimmed;
-        saveAllLeaderboards(map);
-        return trimmed;
-      }
-
-      function refreshLeaderboardFromStore(bucketKey) {
-        if (state.storeMode === "wix") {
-          return sendWixRequest({ type: "einmaleins:loadLeaderboard", bucketKey: bucketKey }, 1500).then(function (resp) {
-            if (resp && resp.type === "einmaleins:leaderboardResult" && Array.isArray(resp.entries)) {
-              return saveLocalLeaderboard(bucketKey, resp.entries);
-            }
-            return loadLocalLeaderboard(bucketKey);
-          });
-        }
-        return Promise.resolve(loadLocalLeaderboard(bucketKey));
-      }
-
-      function pushLeaderboardEntryToStore(bucketKey, entries, newEntry) {
-        const saved = saveLocalLeaderboard(bucketKey, entries);
-        if (state.storeMode === "wix") {
-          sendWixRequest({
-            type: "einmaleins:saveLeaderboard",
-            bucketKey: bucketKey,
-            entry: newEntry,
-            entries: saved
-          }, 1500);
-        }
-        return saved;
-      }
-
-      function qualifiesForTop5(entries, score, acc, playerKey) {
-        if (score <= 0) return false;
-        const list = sortAndTrimLeaderboard(entries);
-        if (playerKey) {
-          const existing = list.find(function (e) { return e.key === playerKey; });
-          if (existing) {
-            const exAcc = typeof existing.accuracy === "number" ? existing.accuracy : 0;
-            return score > existing.score || (score === existing.score && acc > exAcc);
-          }
-        }
-        if (list.length < 5) return true;
-        const fifth = list[4];
-        const fifthAcc = typeof fifth.accuracy === "number" ? fifth.accuracy : 0;
-        return score > fifth.score || (score === fifth.score && acc > fifthAcc);
-      }
-
-      function upsertLeaderboardEntry(entries, entry) {
-        const list = sortAndTrimLeaderboard(entries).slice();
-        const existingIdx = entry.key
-          ? list.findIndex(function (e) { return e.key === entry.key; })
-          : -1;
-
-        if (existingIdx !== -1) {
-          const ex = list[existingIdx];
-          const exAcc = typeof ex.accuracy === "number" ? ex.accuracy : 0;
-          const isBetter = entry.score > ex.score || (entry.score === ex.score && entry.accuracy >= exAcc);
-          if (isBetter) {
-            list[existingIdx] = entry;
-          }
-        } else {
-          list.push(entry);
-        }
-
-        const trimmed = sortAndTrimLeaderboard(list);
-        const rankIdx = entry.key
-          ? trimmed.findIndex(function (e) { return e.key === entry.key; })
-          : trimmed.indexOf(entry);
-        return {
-          entries: trimmed,
-          rank: rankIdx >= 0 ? rankIdx + 1 : 0
-        };
-      }
-
-      function renderLeaderboard(entries, highlightKey) {
-        el.leaderboardList.innerHTML = "";
-        const list = sortAndTrimLeaderboard(entries);
-
-        if (list.length === 0) {
-          const empty = document.createElement("p");
-          empty.className = "lb-empty";
-          empty.textContent = "Noch keine Einträge für diese Auswahl – sei der Erste!";
-          el.leaderboardList.appendChild(empty);
-          return;
-        }
-
-        const medals = ["🥇", "🥈", "🥉"];
-        list.forEach(function (item, idx) {
-          const row = document.createElement("div");
-          row.className = "lb-row" + (highlightKey && item.key === highlightKey ? " is-me" : "");
-
-          const left = document.createElement("div");
-          left.className = "lb-left";
-
-          const rankEl = document.createElement("span");
-          rankEl.className = "lb-rank";
-          rankEl.textContent = idx < 3 ? medals[idx] : (idx + 1) + ".";
-
-          const nameWrap = document.createElement("div");
-          nameWrap.className = "lb-name-wrap";
-
-          const nameEl = document.createElement("span");
-          nameEl.className = "lb-name";
-          nameEl.textContent = item.name || "Teilnehmer";
-
-          const metaEl = document.createElement("span");
-          metaEl.className = "lb-meta";
-          metaEl.textContent = formatPerMin(item.score) + " / Min.";
-
-          nameWrap.appendChild(nameEl);
-          nameWrap.appendChild(metaEl);
-          left.appendChild(rankEl);
-          left.appendChild(nameWrap);
-
-          const right = document.createElement("div");
-          right.className = "lb-right";
-
-          const scoreEl = document.createElement("div");
-          scoreEl.className = "lb-score";
-          scoreEl.textContent = String(item.score);
-
-          const accEl = document.createElement("div");
-          accEl.className = "lb-acc";
-          accEl.textContent = (typeof item.accuracy === "number" ? item.accuracy : 0) + " %";
-
-          right.appendChild(scoreEl);
-          right.appendChild(accEl);
-
-          row.appendChild(left);
-          row.appendChild(right);
-          el.leaderboardList.appendChild(row);
-        });
-      }
-
       /* ========== Wettbewerb auswerten ========== */
       function finishCompeteMode() {
         clearTimers();
@@ -5287,56 +4888,6 @@
         } else {
           el.reviewBox.classList.add("hidden");
         }
-
-        // Top-5-Bestenliste aktualisieren (strikt getrennt pro Malreihen-Kombination)
-        const bucket = getLeaderboardBucket();
-        el.lbCategoryLabel.textContent = bucket.label;
-        state.pendingLeaderboardRun = null;
-        state.highlightedLeaderboardId = "";
-        el.lbStatusBanner.classList.add("hidden");
-        el.lbEntryForm.classList.add("hidden");
-        el.inputLbName.value = "";
-        renderLeaderboard(loadLocalLeaderboard(bucket.key), "");
-
-        const runCode = state.activeProfile;
-        const runName = (state.activeProfileName || "").trim();
-
-        refreshLeaderboardFromStore(bucket.key).then(function (entries) {
-          if (state.view !== "result") return;
-          const playerKey = runCode ? ("code:" + runCode) : "";
-
-          if (qualifiesForTop5(entries, score, acc, playerKey)) {
-            if (runCode && runName) {
-              const entry = {
-                key: playerKey,
-                name: runName,
-                score: score,
-                accuracy: acc,
-                bucketKey: bucket.key,
-                updatedAt: Date.now()
-              };
-              const res = upsertLeaderboardEntry(entries, entry);
-              const saved = pushLeaderboardEntryToStore(bucket.key, res.entries, entry);
-              if (res.rank > 0) {
-                state.highlightedLeaderboardId = playerKey;
-                el.lbStatusBanner.textContent = "🎉 Stark! Platz " + res.rank + " in der Bestenliste!";
-                el.lbStatusBanner.classList.remove("hidden");
-              }
-              renderLeaderboard(saved, playerKey);
-            } else {
-              state.pendingLeaderboardRun = {
-                score: score,
-                accuracy: acc,
-                bucketKey: bucket.key,
-                code: runCode
-              };
-              el.lbEntryForm.classList.remove("hidden");
-              renderLeaderboard(entries, "");
-            }
-          } else {
-            renderLeaderboard(entries, "");
-          }
-        });
 
         setView("result");
       }
@@ -5722,48 +5273,6 @@
 
       el.btnReplay.addEventListener("click", function () {
         startGame("compete");
-      });
-
-      el.btnLbSave.addEventListener("click", function () {
-        const run = state.pendingLeaderboardRun;
-        if (!run) return;
-        let name = el.inputLbName.value.trim().slice(0, 20);
-        if (!name) {
-          if (run.code) {
-            name = formatCodeEmojis(run.code);
-          } else {
-            el.inputLbName.focus();
-            return;
-          }
-        }
-        const playerKey = run.code ? ("code:" + run.code) : ("guest:" + name.toLowerCase());
-        const entry = {
-          key: playerKey,
-          name: name,
-          score: run.score,
-          accuracy: run.accuracy,
-          bucketKey: run.bucketKey,
-          updatedAt: Date.now()
-        };
-        const current = loadLocalLeaderboard(run.bucketKey);
-        const res = upsertLeaderboardEntry(current, entry);
-        const saved = pushLeaderboardEntryToStore(run.bucketKey, res.entries, entry);
-        state.pendingLeaderboardRun = null;
-        el.lbEntryForm.classList.add("hidden");
-        el.inputLbName.value = "";
-        if (res.rank > 0) {
-          state.highlightedLeaderboardId = playerKey;
-          el.lbStatusBanner.textContent = "🎉 Eingetragen auf Platz " + res.rank + "!";
-          el.lbStatusBanner.classList.remove("hidden");
-        }
-        renderLeaderboard(saved, playerKey);
-      });
-
-      el.inputLbName.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          el.btnLbSave.click();
-        }
       });
 
       el.btnToMenu.addEventListener("click", function () {
