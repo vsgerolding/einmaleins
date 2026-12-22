@@ -2275,6 +2275,149 @@
       border: 1.5px solid var(--danger-border);
       color: var(--danger);
     }
+
+    /* Dezenter Lehrerbereich (Admin) Footer & Modal */
+    .app-footer {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .admin-trigger {
+      border: none;
+      background: transparent;
+      color: #8b95a5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .admin-trigger:hover {
+      color: var(--primary);
+      background: rgba(15, 118, 110, 0.08);
+    }
+
+    body.is-fullscreen .app-footer {
+      display: none;
+    }
+
+    .modal-dialog.modal-admin-dialog {
+      max-width: 680px;
+    }
+
+    .admin-info-note {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .admin-count {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .admin-toolbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .admin-search {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .admin-row {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .admin-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .admin-row-code {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .admin-row-code-id {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .admin-row-meta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .admin-row-meta .admin-stale {
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin-left: 4px;
+    }
+
+    .admin-row-edit {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .admin-row-edit .code-input {
+      flex: 1 1 160px;
+      min-width: 120px;
+      padding: 6px 9px;
+      font-size: 0.9rem;
+    }
+
+    .admin-empty {
+      margin: 8px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 14px 8px;
+    }
   </style>
 </head>
 <body>
@@ -2619,6 +2762,9 @@
         </div>
       </section>
     </main>
+    <footer class="app-footer">
+      <button type="button" id="btn-admin" class="admin-trigger" title="Lehrerbereich öffnen">🔒 Admin</button>
+    </footer>
   </div>
 
   <!-- ==================== MEIN LERN-CODE MODAL ==================== -->
@@ -2646,6 +2792,39 @@
     </div>
   </div>
 
+  <!-- ==================== ADMIN / LEHRERBEREICH MODAL ==================== -->
+  <div id="modal-admin" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-admin-title">
+    <div class="modal-dialog modal-admin-dialog">
+      <div class="modal-header">
+        <h2 id="modal-admin-title">🔒 Admin – Schülerkonten</h2>
+        <button type="button" id="btn-close-admin" class="modal-close" aria-label="Schließen">✕</button>
+      </div>
+
+      <div id="admin-auth-box" class="modal-section">
+        <p class="admin-info-note">Bitte gib das Admin-Passwort ein, um die gespeicherten Namen und Tier-Codes auf <strong>vsgerolding.at</strong> zu verwalten.</p>
+        <div class="code-input-row">
+          <input type="password" id="input-admin-password" class="code-input" placeholder="Admin-Passwort" autocomplete="current-password">
+          <button type="button" id="btn-admin-login" class="btn-secondary">Anmelden</button>
+        </div>
+        <div id="admin-auth-msg" class="code-status-msg hidden" style="margin-top: 8px;" role="status" aria-live="polite"></div>
+      </div>
+
+      <div id="admin-panel-box" class="hidden">
+        <p class="admin-info-note">Konten ohne Anmeldung werden nach <strong>1 Jahr</strong> automatisch gelöscht und die 4er-Tier-Codes wieder freigegeben.</p>
+        <div class="admin-toolbar">
+          <span id="admin-count" class="admin-count">0 Konten</span>
+          <div class="admin-toolbar-actions">
+            <button type="button" id="btn-admin-refresh" class="chip-btn">↻ Aktualisieren</button>
+            <button type="button" id="btn-admin-logout" class="chip-btn">Abmelden</button>
+          </div>
+        </div>
+        <input type="text" id="input-admin-search" class="code-input admin-search" placeholder="Nach Name oder Tier-Code suchen …" autocomplete="off">
+        <div id="admin-panel-msg" class="code-status-msg hidden" style="margin-bottom: 8px;" role="status" aria-live="polite"></div>
+        <div id="admin-user-list" class="admin-list" aria-label="Liste der gespeicherten Kinder"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -2658,6 +2837,9 @@
       const STORAGE_KEY_VISUAL = "einmaleins_trainer_visual_v1";
       const STORAGE_KEY_PROFILES = "einmaleins_trainer_profiles_v2";
       const STORAGE_KEY_ACTIVE_CODE = "einmaleins_trainer_active_code_v2";
+      const WIX_API_URL = "https://www.vsgerolding.at/_functions/einmaleins";
+      const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+      const STALE_WARNING_MS = 300 * 24 * 60 * 60 * 1000;
 
       /* 12 leicht merkbare Tiere für die kinderleichte 4-Tier-Anmeldung */
       const LOGIN_ANIMALS = [
@@ -2736,11 +2918,15 @@
         loginSelection: [], // Array aus bis zu 4 animal IDs
         loginLookupResult: null, // { code, found, profile }
         loginLookupSeq: 0,
-        storeMode: "local", // "local" | "wix"
-        wixRequestSeq: 0,
-        wixPending: new Map(),
+        storeMode: "local", // "local" | "wix-api"
+        wixSyncTimer: null,
+        pendingRemoteProfile: null,
         resetConfirmPending: false,
-        resetConfirmTimer: null
+        resetConfirmTimer: null,
+        adminPassword: "",
+        adminUsers: [],
+        adminDeleteConfirmCode: "",
+        adminDeleteConfirmTimer: null
       };
 
       /* ========== Sichere Speicher-Helfer (Wix-Sandbox-tauglich) ========== */
@@ -2762,67 +2948,162 @@
         }
       }
 
-      /* ========== ProgressStore: lokal sofort + Wix-postMessage-Brücke ========== */
-      function initWixBridge() {
-        window.addEventListener("message", function (event) {
-          const msg = event && event.data;
-          if (!msg || typeof msg !== "object" || typeof msg.type !== "string") return;
-
-          if (msg.type === "einmaleins:pong" || msg.type === "einmaleins:ready") {
-            state.storeMode = "wix";
-            if (state.activeProfile) {
-              const currentCode = state.activeProfile;
-              const localProfiles = loadAllProfiles();
-              const localUpdated = (localProfiles[currentCode] && localProfiles[currentCode].updatedAt) || 0;
-              loadProfileFromStore(currentCode).then(function (remoteProf) {
-                if (!remoteProf || state.activeProfile !== currentCode) return;
-                if ((remoteProf.updatedAt || 0) > localUpdated) {
-                  applyLoadedProfile(currentCode, remoteProf);
-                }
-              });
+      /* ========== ProgressStore: lokal sofort + Wix-CMS-API (Schule ↔ Zuhause) ========== */
+      function remoteApiRequest(payload, timeoutMs) {
+        return new Promise(function (resolve) {
+          let settled = false;
+          let timer = null;
+          let controller = null;
+          try {
+            if (typeof AbortController !== "undefined") {
+              controller = new AbortController();
             }
-            return;
-          }
+            timer = setTimeout(function () {
+              if (settled) return;
+              settled = true;
+              if (controller) {
+                try { controller.abort(); } catch (e) { /* egal */ }
+              }
+              resolve({ ok: false, offline: true, error: "Zeitüberschreitung beim Server." });
+            }, timeoutMs || 5000);
 
-          if (
-            (msg.type === "einmaleins:loadResult" ||
-              msg.type === "einmaleins:saveResult") &&
-            msg.requestId &&
-            state.wixPending.has(msg.requestId)
-          ) {
-            const entry = state.wixPending.get(msg.requestId);
-            clearTimeout(entry.timer);
-            state.wixPending.delete(msg.requestId);
-            entry.resolve(msg);
+            const opts = {
+              method: "POST",
+              mode: "cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            };
+            if (controller) {
+              opts.signal = controller.signal;
+            }
+
+            fetch(WIX_API_URL, opts)
+              .then(function (resp) {
+                return resp.json().catch(function () { return {}; }).then(function (data) {
+                  if (settled) return;
+                  settled = true;
+                  clearTimeout(timer);
+                  if (resp.ok && data && data.ok) {
+                    state.storeMode = "wix-api";
+                    resolve(data);
+                  } else {
+                    resolve({
+                      ok: false,
+                      status: resp.status,
+                      error: (data && data.error) ? data.error : "Serverfehler (" + resp.status + ")"
+                    });
+                  }
+                });
+              })
+              .catch(function () {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                resolve({ ok: false, offline: true, error: "Keine Verbindung zur Schulhomepage." });
+              });
+          } catch (e) {
+            if (settled) return;
+            settled = true;
+            if (timer) clearTimeout(timer);
+            resolve({ ok: false, offline: true, error: "Netzwerkfehler." });
           }
         });
+      }
 
-        try {
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: "einmaleins:ping" }, "*");
+      function isProfileExpired(prof, now) {
+        if (!prof || typeof prof !== "object") return false;
+        const ts = Number(prof.lastLoginAt || prof.updatedAt || 0);
+        if (!ts || Number.isNaN(ts)) return false;
+        return ((now || Date.now()) - ts) > ONE_YEAR_MS;
+      }
+
+      function pruneExpiredLocalProfiles() {
+        const now = Date.now();
+        const profiles = loadAllProfiles();
+        let changed = false;
+        Object.keys(profiles).forEach(function (code) {
+          if (isProfileExpired(profiles[code], now)) {
+            delete profiles[code];
+            changed = true;
           }
-        } catch (e) {
-          /* Läuft eigenständig ohne Wix-Elternfenster */
+        });
+        if (changed) {
+          saveAllProfiles(profiles);
         }
       }
 
-      function sendWixRequest(payload, timeoutMs) {
-        return new Promise(function (resolve) {
-          try {
-            if (!window.parent || window.parent === window) {
-              resolve(null);
-              return;
+      function removeLocalProfile(code) {
+        if (!code) return;
+        const profiles = loadAllProfiles();
+        if (Object.prototype.hasOwnProperty.call(profiles, code)) {
+          delete profiles[code];
+          saveAllProfiles(profiles);
+        }
+      }
+
+      function flushPendingRemoteSave() {
+        if (state.wixSyncTimer !== null) {
+          clearTimeout(state.wixSyncTimer);
+          state.wixSyncTimer = null;
+        }
+        const prof = state.pendingRemoteProfile;
+        state.pendingRemoteProfile = null;
+        if (!prof || !prof.code) return;
+        remoteApiRequest({ action: "save", profile: prof }, 6000);
+      }
+
+      function scheduleRemoteSave(profile, immediate) {
+        if (!profile || !profile.code) return;
+        state.pendingRemoteProfile = profile;
+        if (immediate) {
+          flushPendingRemoteSave();
+          return;
+        }
+        if (state.wixSyncTimer !== null) {
+          clearTimeout(state.wixSyncTimer);
+        }
+        state.wixSyncTimer = setTimeout(function () {
+          flushPendingRemoteSave();
+        }, 450);
+      }
+
+      function syncActiveProfileOnStartup() {
+        const code = state.activeProfile;
+        if (!code) return;
+        const localProfiles = loadAllProfiles();
+        const localProf = localProfiles[code] || null;
+        const localUpdated = (localProf && Number(localProf.updatedAt)) || 0;
+
+        remoteApiRequest({ action: "load", code: code, touchLogin: true }, 5000).then(function (resp) {
+          if (!resp || !resp.ok || state.activeProfile !== code) return;
+          if (resp.expired) {
+            removeLocalProfile(code);
+            storageSet(STORAGE_KEY_ACTIVE_CODE, "");
+            state.activeProfile = "";
+            state.activeProfileName = "";
+            state.practiceTaskStats = new Map();
+            state.loginSelection = [];
+            state.loginLookupResult = null;
+            syncCodeUI();
+            syncStartUI();
+            syncLoginUI();
+            setView("login");
+            return;
+          }
+          if (resp.found && resp.profile) {
+            const remoteUpdated = Number(resp.profile.updatedAt || 0);
+            if (remoteUpdated >= localUpdated) {
+              const profiles = loadAllProfiles();
+              profiles[code] = resp.profile;
+              saveAllProfiles(profiles);
+              applyLoadedProfile(code, resp.profile);
+              syncStartUI();
+            } else if (localProf) {
+              scheduleRemoteSave(localProf, true);
             }
-            const requestId = "req_" + (++state.wixRequestSeq) + "_" + Date.now();
-            const timer = setTimeout(function () {
-              state.wixPending.delete(requestId);
-              resolve(null);
-            }, timeoutMs || 1500);
-            state.wixPending.set(requestId, { resolve: resolve, timer: timer });
-            const out = Object.assign({}, payload, { requestId: requestId });
-            window.parent.postMessage(out, "*");
-          } catch (e) {
-            resolve(null);
+          } else if (localProf) {
+            // Erstmalige Synchronisation eines bestehenden lokalen Profils auf den Wix-Server
+            scheduleRemoteSave(localProf, true);
           }
         });
       }
@@ -2889,49 +3170,68 @@
         return map;
       }
 
-      function loadProfileFromStore(code) {
-        if (state.storeMode === "wix") {
-          return sendWixRequest({ type: "einmaleins:load", code: code }, 1500).then(function (resp) {
-            if (resp && resp.type === "einmaleins:loadResult") {
-              if (resp.found && resp.profile) {
-                const profiles = loadAllProfiles();
-                profiles[code] = resp.profile;
-                saveAllProfiles(profiles);
-                return resp.profile;
-              }
+      function loadProfileFromStore(code, touchLogin) {
+        const localProfiles = loadAllProfiles();
+        const localProf = (localProfiles[code] && !isProfileExpired(localProfiles[code])) ? localProfiles[code] : null;
+        if (localProfiles[code] && isProfileExpired(localProfiles[code])) {
+          removeLocalProfile(code);
+        }
+
+        return remoteApiRequest({
+          action: "load",
+          code: code,
+          touchLogin: Boolean(touchLogin)
+        }, 4500).then(function (resp) {
+          if (resp && resp.ok) {
+            if (resp.expired) {
+              removeLocalProfile(code);
               return null;
             }
-            const localProfiles = loadAllProfiles();
-            return localProfiles[code] || null;
-          });
-        }
-        const profiles = loadAllProfiles();
-        return Promise.resolve(profiles[code] || null);
+            if (resp.found && resp.profile) {
+              const profiles = loadAllProfiles();
+              const remoteUpdated = Number(resp.profile.updatedAt || 0);
+              const localUpdated = (localProf && Number(localProf.updatedAt)) || 0;
+              if (localProf && localUpdated > remoteUpdated) {
+                return localProf;
+              }
+              profiles[code] = resp.profile;
+              saveAllProfiles(profiles);
+              return resp.profile;
+            }
+            // Server kennt den Code nicht: nur falls lokal vorhanden, verwenden & später hochladen
+            return localProf;
+          }
+          return localProf;
+        });
       }
 
-      function saveProfileToStore(profile) {
+      function saveProfileToStore(profile, immediate) {
         if (!profile || !profile.code) return;
+        const now = Date.now();
+        const toSave = Object.assign({}, profile, {
+          updatedAt: profile.updatedAt || now,
+          lastLoginAt: now
+        });
         const profiles = loadAllProfiles();
-        profiles[profile.code] = profile;
+        profiles[toSave.code] = toSave;
         saveAllProfiles(profiles);
-
-        if (state.storeMode === "wix") {
-          sendWixRequest({ type: "einmaleins:save", profile: profile }, 1500);
-        }
+        scheduleRemoteSave(toSave, Boolean(immediate));
       }
 
-      function saveCurrentProfileData() {
+      function saveCurrentProfileData(immediate) {
         if (!state.activeProfile) return;
         const profiles = loadAllProfiles();
         const prev = profiles[state.activeProfile];
         const prevBest = (prev && typeof prev.best === "number") ? prev.best : 0;
+        const now = Date.now();
         saveProfileToStore({
           code: state.activeProfile,
           name: state.activeProfileName || "",
           best: prevBest,
           stats: serializeTaskStats(),
-          updatedAt: Date.now()
-        });
+          updatedAt: now,
+          lastLoginAt: now
+        }, Boolean(immediate));
       }
 
       function getBestScore() {
@@ -2961,7 +3261,7 @@
               best: score,
               stats: serializeTaskStats(),
               updatedAt: Date.now()
-            });
+            }, true);
           } else {
             state.memoryBest = score;
             storageSet(STORAGE_KEY_BEST, String(score));
@@ -3089,7 +3389,7 @@
         el.inputLoginName.classList.add("hidden");
         el.btnLoginConfirm.disabled = true;
 
-        loadProfileFromStore(code).then(function (prof) {
+        loadProfileFromStore(code, true).then(function (prof) {
           if (seq !== state.loginLookupSeq) return;
           if (state.loginSelection.join("-") !== code) return;
           state.loginLookupResult = { code: code, found: Boolean(prof), profile: prof };
@@ -3132,16 +3432,19 @@
         const code = state.loginLookupResult.code;
         if (state.loginLookupResult.found && state.loginLookupResult.profile) {
           applyLoadedProfile(code, state.loginLookupResult.profile);
+          saveProfileToStore(state.loginLookupResult.profile, true);
         } else {
           const enteredName = el.inputLoginName.value.trim().slice(0, 24);
+          const now = Date.now();
           const newProf = {
             code: code,
             name: enteredName,
             best: 0,
             stats: {},
-            updatedAt: Date.now()
+            updatedAt: now,
+            lastLoginAt: now
           };
-          saveProfileToStore(newProf);
+          saveProfileToStore(newProf, true);
           applyLoadedProfile(code, newProf);
         }
         storageSet(STORAGE_KEY_ACTIVE_CODE, code);
@@ -3161,7 +3464,7 @@
       }
 
       function goToLoginScreen() {
-        saveCurrentProfileData();
+        saveCurrentProfileData(true);
         clearTimers();
         closeCodeModal();
         state.loginSelection = [];
@@ -3197,7 +3500,7 @@
           best: 0,
           stats: {},
           updatedAt: Date.now()
-        });
+        }, true);
         if (state.view === "practice-result") {
           renderAmpelGrid();
         }
@@ -3467,7 +3770,22 @@
         btnSaveName: document.getElementById("btn-save-name"),
         btnModalSwitch: document.getElementById("btn-modal-switch"),
         btnProfileReset: document.getElementById("btn-profile-reset"),
-        codeModalMsg: document.getElementById("code-modal-msg")
+        codeModalMsg: document.getElementById("code-modal-msg"),
+
+        btnAdmin: document.getElementById("btn-admin"),
+        modalAdmin: document.getElementById("modal-admin"),
+        btnCloseAdmin: document.getElementById("btn-close-admin"),
+        adminAuthBox: document.getElementById("admin-auth-box"),
+        inputAdminPassword: document.getElementById("input-admin-password"),
+        btnAdminLogin: document.getElementById("btn-admin-login"),
+        adminAuthMsg: document.getElementById("admin-auth-msg"),
+        adminPanelBox: document.getElementById("admin-panel-box"),
+        adminCount: document.getElementById("admin-count"),
+        btnAdminRefresh: document.getElementById("btn-admin-refresh"),
+        btnAdminLogout: document.getElementById("btn-admin-logout"),
+        inputAdminSearch: document.getElementById("input-admin-search"),
+        adminPanelMsg: document.getElementById("admin-panel-msg"),
+        adminUserList: document.getElementById("admin-user-list")
       };
 
       /* ========== Initialisierung Startbildschirm ========== */
@@ -5329,10 +5647,328 @@
         if (!state.activeProfile) return;
         const nextName = el.inputEditName.value.trim().slice(0, 24);
         state.activeProfileName = nextName;
-        saveCurrentProfileData();
+        saveCurrentProfileData(true);
         syncCodeUI();
         showCodeModalMsg("ok", nextName ? "Name gespeichert: " + nextName : "Name wurde entfernt.");
       });
+
+      /* ========== Admin-Bereich (Server-Passwortprüfung auf vsgerolding.at) ========== */
+      function clearAdminDeleteConfirm() {
+        state.adminDeleteConfirmCode = "";
+        if (state.adminDeleteConfirmTimer !== null) {
+          clearTimeout(state.adminDeleteConfirmTimer);
+          state.adminDeleteConfirmTimer = null;
+        }
+      }
+
+      function showAdminMsg(targetEl, kind, text) {
+        targetEl.className = "code-status-msg " + kind;
+        targetEl.textContent = text;
+        targetEl.classList.remove("hidden");
+      }
+
+      function clearAdminMsg(targetEl) {
+        targetEl.classList.add("hidden");
+        targetEl.textContent = "";
+      }
+
+      function formatDateDE(ts) {
+        const num = Number(ts || 0);
+        if (!num || Number.isNaN(num)) return "–";
+        try {
+          const d = new Date(num);
+          const dd = String(d.getDate()).padStart(2, "0");
+          const mm = String(d.getMonth() + 1).padStart(2, "0");
+          return dd + "." + mm + "." + d.getFullYear();
+        } catch (e) {
+          return "–";
+        }
+      }
+
+      function openAdminModal() {
+        clearAdminMsg(el.adminAuthMsg);
+        clearAdminMsg(el.adminPanelMsg);
+        clearAdminDeleteConfirm();
+        if (state.adminPassword) {
+          el.adminAuthBox.classList.add("hidden");
+          el.adminPanelBox.classList.remove("hidden");
+          loadAdminUserList();
+        } else {
+          el.adminAuthBox.classList.remove("hidden");
+          el.adminPanelBox.classList.add("hidden");
+          el.inputAdminPassword.value = "";
+        }
+        el.modalAdmin.classList.remove("hidden");
+        if (!state.adminPassword) {
+          setTimeout(function () {
+            try { el.inputAdminPassword.focus(); } catch (e) { /* egal */ }
+          }, 60);
+        }
+      }
+
+      function closeAdminModal() {
+        clearAdminDeleteConfirm();
+        el.modalAdmin.classList.add("hidden");
+      }
+
+      function logoutAdmin() {
+        clearAdminDeleteConfirm();
+        state.adminPassword = "";
+        state.adminUsers = [];
+        el.inputAdminPassword.value = "";
+        el.inputAdminSearch.value = "";
+        el.adminUserList.innerHTML = "";
+        el.adminPanelBox.classList.add("hidden");
+        el.adminAuthBox.classList.remove("hidden");
+        clearAdminMsg(el.adminAuthMsg);
+        clearAdminMsg(el.adminPanelMsg);
+      }
+
+      function renderAdminUserList() {
+        const q = el.inputAdminSearch.value.trim().toLowerCase();
+        const filtered = state.adminUsers.filter(function (u) {
+          if (!q) return true;
+          const nm = (u.name || "").toLowerCase();
+          const cd = (u.code || "").toLowerCase();
+          return nm.indexOf(q) !== -1 || cd.indexOf(q) !== -1;
+        });
+
+        el.adminCount.textContent = filtered.length === state.adminUsers.length
+          ? state.adminUsers.length + (state.adminUsers.length === 1 ? " Konto" : " Konten")
+          : filtered.length + " / " + state.adminUsers.length + " Konten";
+
+        el.adminUserList.innerHTML = "";
+        if (filtered.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "admin-empty";
+          empty.textContent = state.adminUsers.length === 0
+            ? "Noch keine Schülerkonten gespeichert."
+            : "Keine Treffer für „" + el.inputAdminSearch.value.trim() + "“.";
+          el.adminUserList.appendChild(empty);
+          return;
+        }
+
+        const now = Date.now();
+        filtered.forEach(function (user) {
+          const row = document.createElement("div");
+          row.className = "admin-row";
+
+          const top = document.createElement("div");
+          top.className = "admin-row-top";
+
+          const codeWrap = document.createElement("div");
+          codeWrap.className = "admin-row-code";
+          codeWrap.textContent = formatCodeEmojis(user.code);
+
+          const codeId = document.createElement("span");
+          codeId.className = "admin-row-code-id";
+          codeId.textContent = user.code;
+          codeWrap.appendChild(codeId);
+
+          const meta = document.createElement("div");
+          meta.className = "admin-row-meta";
+          const lastTs = Number(user.lastLoginAt || user.updatedAt || 0);
+          meta.textContent =
+            (user.greenCount || 0) + "/100 grün · Best: " + (user.best || 0) +
+            " · Zuletzt: " + formatDateDE(lastTs);
+          if (lastTs > 0 && (now - lastTs) > STALE_WARNING_MS) {
+            const stale = document.createElement("span");
+            stale.className = "admin-stale";
+            stale.textContent = "bald 1 Jahr inaktiv";
+            meta.appendChild(stale);
+          }
+
+          top.appendChild(codeWrap);
+          top.appendChild(meta);
+
+          const editRow = document.createElement("div");
+          editRow.className = "admin-row-edit";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "code-input";
+          input.maxLength = 24;
+          input.placeholder = "Kein Name";
+          input.value = user.name || "";
+          input.setAttribute("aria-label", "Name für " + user.code);
+
+          const btnSave = document.createElement("button");
+          btnSave.type = "button";
+          btnSave.className = "chip-btn";
+          btnSave.textContent = "Speichern";
+          btnSave.addEventListener("click", function () {
+            const newName = input.value.trim().slice(0, 24);
+            btnSave.disabled = true;
+            remoteApiRequest({
+              action: "adminUpdate",
+              password: state.adminPassword,
+              code: user.code,
+              name: newName
+            }, 6000).then(function (resp) {
+              btnSave.disabled = false;
+              if (resp && resp.ok) {
+                user.name = resp.name;
+                input.value = resp.name;
+                if (state.activeProfile === user.code) {
+                  state.activeProfileName = resp.name;
+                  syncCodeUI();
+                }
+                const localProfiles = loadAllProfiles();
+                if (localProfiles[user.code]) {
+                  localProfiles[user.code].name = resp.name;
+                  localProfiles[user.code].updatedAt = resp.updatedAt || Date.now();
+                  saveAllProfiles(localProfiles);
+                }
+                showAdminMsg(el.adminPanelMsg, "ok", "Name aktualisiert: " + (resp.name || "(leer)"));
+              } else if (resp && resp.status === 403) {
+                logoutAdmin();
+                showAdminMsg(el.adminAuthMsg, "err", "Passwort ungültig – bitte erneut anmelden.");
+              } else {
+                showAdminMsg(el.adminPanelMsg, "err", (resp && resp.error) || "Speichern fehlgeschlagen.");
+              }
+            });
+          });
+
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              btnSave.click();
+            }
+          });
+
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "chip-btn btn-danger-outline";
+          btnDel.textContent = state.adminDeleteConfirmCode === user.code ? "Wirklich löschen?" : "Löschen";
+          btnDel.addEventListener("click", function () {
+            if (state.adminDeleteConfirmCode !== user.code) {
+              clearAdminDeleteConfirm();
+              state.adminDeleteConfirmCode = user.code;
+              renderAdminUserList();
+              state.adminDeleteConfirmTimer = setTimeout(function () {
+                clearAdminDeleteConfirm();
+                renderAdminUserList();
+              }, 3500);
+              return;
+            }
+            clearAdminDeleteConfirm();
+            btnDel.disabled = true;
+            remoteApiRequest({
+              action: "adminDelete",
+              password: state.adminPassword,
+              code: user.code
+            }, 6000).then(function (resp) {
+              if (resp && resp.ok) {
+                state.adminUsers = state.adminUsers.filter(function (item) {
+                  return item.code !== user.code;
+                });
+                removeLocalProfile(user.code);
+                if (state.activeProfile === user.code) {
+                  storageSet(STORAGE_KEY_ACTIVE_CODE, "");
+                  state.activeProfile = "";
+                  state.activeProfileName = "";
+                  state.practiceTaskStats = new Map();
+                  syncCodeUI();
+                  syncStartUI();
+                }
+                renderAdminUserList();
+                showAdminMsg(el.adminPanelMsg, "ok", "Konto gelöscht – der Tier-Code ist wieder frei.");
+              } else if (resp && resp.status === 403) {
+                logoutAdmin();
+                showAdminMsg(el.adminAuthMsg, "err", "Passwort ungültig – bitte erneut anmelden.");
+              } else {
+                btnDel.disabled = false;
+                showAdminMsg(el.adminPanelMsg, "err", (resp && resp.error) || "Löschen fehlgeschlagen.");
+              }
+            });
+          });
+
+          editRow.appendChild(input);
+          editRow.appendChild(btnSave);
+          editRow.appendChild(btnDel);
+
+          row.appendChild(top);
+          row.appendChild(editRow);
+          el.adminUserList.appendChild(row);
+        });
+      }
+
+      function loadAdminUserList(showLoginError) {
+        clearAdminMsg(el.adminPanelMsg);
+        el.btnAdminLogin.disabled = true;
+        el.btnAdminRefresh.disabled = true;
+        el.adminUserList.innerHTML = '<p class="admin-empty">Lade Schülerkonten …</p>';
+
+        remoteApiRequest({
+          action: "adminList",
+          password: state.adminPassword
+        }, 8000).then(function (resp) {
+          el.btnAdminLogin.disabled = false;
+          el.btnAdminRefresh.disabled = false;
+          if (resp && resp.ok && Array.isArray(resp.users)) {
+            state.adminUsers = resp.users;
+            el.adminAuthBox.classList.add("hidden");
+            el.adminPanelBox.classList.remove("hidden");
+            clearAdminMsg(el.adminAuthMsg);
+            renderAdminUserList();
+            if (resp.purgedCount > 0) {
+              showAdminMsg(
+                el.adminPanelMsg,
+                "ok",
+                resp.purgedCount + " inaktive(s) Konto/Konten (> 1 Jahr) automatisch gelöscht."
+              );
+            }
+          } else {
+            el.adminUserList.innerHTML = "";
+            if (showLoginError || (resp && resp.status === 403)) {
+              state.adminPassword = "";
+              el.adminPanelBox.classList.add("hidden");
+              el.adminAuthBox.classList.remove("hidden");
+              const msg = (resp && resp.offline)
+                ? "Verbindung zu vsgerolding.at fehlgeschlagen. Wurde das Wix-Backend schon veröffentlicht?"
+                : ((resp && resp.error) || "Falsches Passwort.");
+              showAdminMsg(el.adminAuthMsg, "err", msg);
+            } else {
+              showAdminMsg(el.adminPanelMsg, "err", (resp && resp.error) || "Laden fehlgeschlagen.");
+            }
+          }
+        });
+      }
+
+      el.btnAdmin.addEventListener("click", openAdminModal);
+      el.btnCloseAdmin.addEventListener("click", closeAdminModal);
+      el.modalAdmin.addEventListener("click", function (e) {
+        if (e.target === el.modalAdmin) {
+          closeAdminModal();
+        }
+      });
+
+      el.btnAdminLogin.addEventListener("click", function () {
+        const pw = el.inputAdminPassword.value;
+        if (!pw) {
+          showAdminMsg(el.adminAuthMsg, "err", "Bitte das Passwort eingeben.");
+          return;
+        }
+        state.adminPassword = pw;
+        loadAdminUserList(true);
+      });
+
+      el.inputAdminPassword.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          el.btnAdminLogin.click();
+        }
+      });
+
+      el.btnAdminRefresh.addEventListener("click", function () {
+        clearAdminDeleteConfirm();
+        loadAdminUserList(false);
+      });
+
+      el.btnAdminLogout.addEventListener("click", logoutAdmin);
+      el.inputAdminSearch.addEventListener("input", renderAdminUserList);
+
+      window.addEventListener("pagehide", flushPendingRemoteSave);
 
       el.inputEditName.addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
@@ -5388,6 +6024,13 @@
       });
 
       document.addEventListener("keydown", function (e) {
+        if (!el.modalAdmin.classList.contains("hidden")) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeAdminModal();
+          }
+          return;
+        }
         if (!el.modalCode.classList.contains("hidden")) {
           if (e.key === "Escape") {
             e.preventDefault();
@@ -5467,7 +6110,7 @@
       });
 
       /* ========== Startzustand herstellen ========== */
-      initWixBridge();
+      pruneExpiredLocalProfiles();
       const savedSound = storageGet(STORAGE_KEY_SOUND);
       state.soundEnabled = savedSound === "1";
       const savedAutoSubmit = storageGet(STORAGE_KEY_AUTO_SUBMIT);
@@ -5485,11 +6128,15 @@
       syncFullscreenUI();
       const savedActiveCode = storageGet(STORAGE_KEY_ACTIVE_CODE);
       const savedProfiles = loadAllProfiles();
-      if (savedActiveCode && savedProfiles[savedActiveCode]) {
+      if (savedActiveCode && savedProfiles[savedActiveCode] && !isProfileExpired(savedProfiles[savedActiveCode])) {
         applyLoadedProfile(savedActiveCode, savedProfiles[savedActiveCode]);
         syncStartUI();
         setView("start");
+        syncActiveProfileOnStartup();
       } else {
+        if (savedActiveCode) {
+          storageSet(STORAGE_KEY_ACTIVE_CODE, "");
+        }
         syncCodeUI();
         syncStartUI();
         syncLoginUI();
